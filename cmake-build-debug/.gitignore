@@ -1,0 +1,16 @@
+# macOS system files
+.DS_Store
+
+# CLion project files
+.idea/
+cmake-build-*/
+
+# CMake build files
+CMakeFiles/
+CMakeCache.txt
+Makefile
+
+# Compiled binaries
+*.o
+*.out
+*.exe
