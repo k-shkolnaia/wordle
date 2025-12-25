@@ -7,18 +7,28 @@
 #include <iostream>
 #include <ostream>
 
+std::string user_input() {
+    std::string input;
+    std::cin >> input;
+    std::transform(input.begin(), input.end(), input.begin(), ::tolower);
+    return input;
+}
+
 bool length_is_five(const std::string& input) {
     if (input.length() < 5) {
-        std::cout << input << " is less than 5" << std::endl;
         return false;
     }
     if (input.length() > 5) {
-        std::cout << input << " is greater than 5" << std::endl;
         return false;
     }
     return true;
 }
 
 bool contains_letters_only(const std::string& input) {
-    return false;
+    for (auto c : input) {
+        if (!std::isalpha(static_cast<unsigned char>(c))) {
+            return false;
+        }
+    }
+    return true;
 }

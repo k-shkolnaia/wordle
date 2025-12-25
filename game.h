@@ -6,6 +6,8 @@
 #define WORDLE_GAME_H
 #include <unordered_map>
 #include <vector>
+#include <fstream>
+#include <random>
 
 
 const std::string precise = "GREEN";
@@ -22,14 +24,23 @@ private:
     std::vector<std::string> guesses;
 
 public:
+    game() {
+        word = random_word();
+    }
+
+    std::string get_word() { return word; }
+    bool is_game_over() const { return game_over; }
+    void set_game_over() { game_over = true; }
+    int get_tries() { return tries; }
+    void reduce_tries() { tries--; }
+    std::vector<std::string> get_guesses() const { return guesses; }
+    void add_guess(std::string guess) { guesses.push_back(guess); }
+
     std::string random_word();
     std::vector<int> check_guess(const std::string&, const std::string&);
     std::unordered_map<char, int> check_greens(const std::string&, const std::string&, std::vector<int>&);
     std::vector<char> check_yellows(const std::string&, std::unordered_map<char, int>&, std::vector<int>&);
 
 };
-
-
-
 
 #endif //WORDLE_GAME_H

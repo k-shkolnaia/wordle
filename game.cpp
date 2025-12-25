@@ -55,3 +55,17 @@ std::vector<int> check_guess(const std::string& guess, const std::string& random
     check_yellows(guess, renaming, resultColors);
     return resultColors;
 }
+
+std::string random_word() {
+    std::ifstream file("data/words.txt");
+    std::vector<std::string> words;
+    std::string word;
+    while (std::getline(file, word)) {
+        words.push_back(word);
+    }
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    std::uniform_int_distribution<> dist(0, words.size() - 1);
+    int index = dist(gen);
+    return words[index];
+}
