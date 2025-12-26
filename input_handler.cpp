@@ -3,7 +3,7 @@
 //
 
 #include "input_handler.h"
-
+#include <algorithm>
 #include <iostream>
 #include <ostream>
 

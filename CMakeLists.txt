@@ -7,4 +7,6 @@ add_executable(wordle main.cpp
         input_handler.h
         input_handler.cpp
         game.cpp
-        game.h)
+        game.h
+        constants.h
+)

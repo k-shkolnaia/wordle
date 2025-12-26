@@ -39,7 +39,8 @@ public:
     std::string random_word();
     std::vector<int> check_guess(const std::string&, const std::string&);
     std::unordered_map<char, int> check_greens(const std::string&, const std::string&, std::vector<int>&);
-    std::vector<char> check_yellows(const std::string&, std::unordered_map<char, int>&, std::vector<int>&);
+    void check_yellows(const std::string&, std::unordered_map<char, int>&, std::vector<int>&);
+    void print_guess_with_colors(const std::string& guess, const std::vector<int>& colors);
 
 };
 
