@@ -6,7 +6,6 @@
 #define WORDLE_GAME_H
 #include <unordered_map>
 #include <vector>
-#include <fstream>
 #include <random>
 
 
@@ -41,6 +40,8 @@ public:
     std::unordered_map<char, int> check_greens(const std::string&, const std::string&, std::vector<int>&);
     void check_yellows(const std::string&, std::unordered_map<char, int>&, std::vector<int>&);
     void print_guess_with_colors(const std::string& guess, const std::vector<int>& colors);
+    std::string ask_for_guess();
+    void run();
 
 };
 

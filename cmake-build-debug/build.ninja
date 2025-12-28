@@ -70,6 +70,13 @@ build CMakeFiles/wordle.dir/game.cpp.o: CXX_COMPILER__wordle_unscanned_Debug /Us
   OBJECT_DIR = CMakeFiles/wordle.dir
   OBJECT_FILE_DIR = CMakeFiles/wordle.dir
 
+build CMakeFiles/wordle.dir/interface.cpp.o: CXX_COMPILER__wordle_unscanned_Debug /Users/ksu/Documents/school$ not$ cool/wordle/interface.cpp || cmake_object_order_depends_target_wordle
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles/wordle.dir/interface.cpp.o.d
+  FLAGS = -g -std=gnu++20 -arch arm64 -fcolor-diagnostics
+  OBJECT_DIR = CMakeFiles/wordle.dir
+  OBJECT_FILE_DIR = CMakeFiles/wordle.dir
+
 
 # =============================================================================
 # Link build statements for EXECUTABLE target wordle
@@ -78,7 +85,7 @@ build CMakeFiles/wordle.dir/game.cpp.o: CXX_COMPILER__wordle_unscanned_Debug /Us
 #############################################
 # Link the executable wordle
 
-build wordle: CXX_EXECUTABLE_LINKER__wordle_Debug CMakeFiles/wordle.dir/main.cpp.o CMakeFiles/wordle.dir/input_handler.cpp.o CMakeFiles/wordle.dir/game.cpp.o
+build wordle: CXX_EXECUTABLE_LINKER__wordle_Debug CMakeFiles/wordle.dir/main.cpp.o CMakeFiles/wordle.dir/input_handler.cpp.o CMakeFiles/wordle.dir/game.cpp.o CMakeFiles/wordle.dir/interface.cpp.o
   CONFIG = Debug
   FLAGS = -g -arch arm64
   OBJECT_DIR = CMakeFiles/wordle.dir

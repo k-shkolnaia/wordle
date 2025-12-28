@@ -9,4 +9,6 @@ add_executable(wordle main.cpp
         game.cpp
         game.h
         constants.h
+        interface.h
+        interface.cpp
 )

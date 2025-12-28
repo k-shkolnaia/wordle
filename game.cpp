@@ -6,6 +6,7 @@
 #include <iostream>
 #include <unordered_map>
 #include "constants.h"
+#include "input_handler.h"
 
 std::string game::random_word() {
     std::ifstream file("../data/words.txt");
@@ -90,4 +91,41 @@ void game::print_guess_with_colors(const std::string& guess, const std::vector<i
         std::cout << COLOR_RESET;
     }
     std::cout << std::endl;
+}
+
+std::string game::ask_for_guess() {
+    std::string guess;
+    while (true) {
+        std::cout << ASK_FOR_GUESS << std::endl;
+        std::cin >> guess;
+        if (length_is_five(guess) && contains_letters_only(guess)) {
+            return guess;
+        }
+        std::cout << INVALID_GUESS << std::endl;
+    }
+
+}
+
+void game::run() {
+    std::cout << GAME_STARTED << std::endl;
+    std::string random = random_word();
+    while (!is_game_over()) {
+        std::string guess = ask_for_guess();
+        std::vector<int> resultColors = check_guess(guess, random);
+        add_guess(guess);
+        print_guess_with_colors(guess, resultColors);
+        if (random == guess) {
+            std::cout << GUESSED << std::endl;
+            set_game_over();
+            break;
+        }
+        reduce_tries();
+        if (get_tries() <= 0) {
+            std::cout << OUT_OF_TRIES << random << std::endl;
+            set_game_over();
+            break;
+        }
+
+        std::cout << "You have " << get_tries() << " tries remaining" << std::endl;
+    }
 }
