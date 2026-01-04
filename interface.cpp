@@ -66,7 +66,8 @@ char interface::get_menu_input() {
 }
 
 void interface::clear_all() {
-    std::cout << "\033[2J\033[1;1H";
+    std::cout << "\x1B[2J\x1B[H";
+
 }
 
 bool interface::show_menu() {

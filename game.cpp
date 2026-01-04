@@ -3,6 +3,8 @@
 //
 
 #include "game.h"
+
+#include <fstream>
 #include <iostream>
 #include <unordered_map>
 #include "constants.h"
@@ -98,6 +100,11 @@ std::string game::ask_for_guess() {
     while (true) {
         std::cout << ASK_FOR_GUESS << std::endl;
         std::cin >> guess;
+        if (guess == "exit") {
+            std::cout << THANK_U << std::endl;
+            set_game_over();
+            break;
+        }
         if (length_is_five(guess) && contains_letters_only(guess)) {
             return guess;
         }
@@ -114,6 +121,7 @@ void game::run() {
         std::vector<int> resultColors = check_guess(guess, random);
         add_guess(guess);
         print_guess_with_colors(guess, resultColors);
+
         if (random == guess) {
             std::cout << GUESSED << std::endl;
             set_game_over();
