@@ -3,12 +3,12 @@
 //
 
 #include "game.h"
-
 #include <fstream>
 #include <iostream>
 #include <unordered_map>
 #include "constants.h"
 #include "input_handler.h"
+#include <thread>
 
 std::string game::random_word() {
     std::ifstream file("../data/words.txt");
@@ -116,6 +116,7 @@ std::string game::ask_for_guess() {
 void game::run() {
     std::cout << GAME_STARTED << std::endl;
     std::string random = random_word();
+    std::thread timer_thread = std::thread(&game::timer, this);
     while (!is_game_over()) {
         std::string guess = ask_for_guess();
         std::vector<int> resultColors = check_guess(guess, random);
@@ -136,4 +137,5 @@ void game::run() {
 
         std::cout << "You have " << get_tries() << " tries remaining" << std::endl;
     }
+    if (timer_thread.joinable()) timer_thread.join();
 }
