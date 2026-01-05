@@ -17,6 +17,9 @@
 #define GAME_STARTED "Game has started!"
 #define INVALID_MENU "Invalid choice! Please use S, R, or E."
 #define MENU_OPTIONS "Welcome to the game! Please choose an option:"
+#define LOGGER_WIN "Game finished: WIN. Word was: "
+#define LOGGER_LOSE "Game finished: LOSE. Word was: "
+#define LOGGER_EXIT "Game aborted by user"
 
 
 #endif //WORDLE_CONSTANTS_H

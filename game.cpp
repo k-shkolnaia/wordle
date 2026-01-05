@@ -102,6 +102,7 @@ std::string game::ask_for_guess() {
         std::cin >> guess;
         if (guess == "exit") {
             std::cout << THANK_U << std::endl;
+            game_logger.add_to_queue(LOGGER_EXIT);
             set_game_over();
             break;
         }
@@ -115,22 +116,28 @@ std::string game::ask_for_guess() {
 
 void game::run() {
     std::cout << GAME_STARTED << std::endl;
+    game_logger.add_to_queue(GAME_STARTED);
     std::string random = random_word();
     std::thread timer_thread = std::thread(&game::timer, this);
     while (!is_game_over()) {
         std::string guess = ask_for_guess();
+        guess_counter++;
+        game_logger.add_to_queue("Your " + std::to_string(guess_counter) + " guess was: " + guess);
         std::vector<int> resultColors = check_guess(guess, random);
         add_guess(guess);
         print_guess_with_colors(guess, resultColors);
 
         if (random == guess) {
             std::cout << GUESSED << std::endl;
+            game_logger.add_to_queue(LOGGER_WIN + random);
             set_game_over();
             break;
         }
+
         reduce_tries();
         if (get_tries() <= 0) {
             std::cout << OUT_OF_TRIES << random << std::endl;
+            game_logger.add_to_queue(LOGGER_LOSE + random);
             set_game_over();
             break;
         }

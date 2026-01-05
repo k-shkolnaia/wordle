@@ -11,4 +11,6 @@ add_executable(wordle main.cpp
         constants.h
         interface.h
         interface.cpp
+        logger.cpp
+        logger.h
 )

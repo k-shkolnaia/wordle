@@ -11,11 +11,14 @@
 #include <iostream>
 #include <ostream>
 #include <thread>
+#include "logger.h"
 
 class game {
 private:
+    logger game_logger;
     std::string word;
     int tries = 6;
+    int guess_counter = 0;
     bool word_correct = true;
     bool word_guessed = false;
     std::atomic<bool> game_over = false;
