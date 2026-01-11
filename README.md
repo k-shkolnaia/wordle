@@ -170,4 +170,4 @@ Pravidla hry Wordle, prezentace z předmětu PCC, chat GPT
 
     13. Verze projektu
 
-Commit hash:
+Commit hash: **04983322**
