@@ -21,7 +21,7 @@ void interface::print_header() {
     std::cout << std::endl;
 }
 
-void interface::print_rules() {
+void interface::print_rules(bool can_go_back) {
     clear_all();
     std::cout << COLOR_YELLOW << "\n--- HOW TO PLAY ---" << COLOR_RESET << std::endl;
     std::cout << "1. Guess the WORDLE in 6 tries." << std::endl;
@@ -30,11 +30,21 @@ void interface::print_rules() {
     std::cout << COLOR_GREEN << "   [G]" << COLOR_RESET << "reen: Letter is in the word and in the correct spot." << std::endl;
     std::cout << COLOR_YELLOW << "   [Y]" << COLOR_RESET << "ellow: Letter is in the word but in the wrong spot." << std::endl;
     std::cout << COLOR_GREY << "   [G]" << COLOR_RESET << "rey: Letter is not in the word in any spot." << std::endl;
-    std::cout << "\nPress " << COLOR_YELLOW << "'b'" << COLOR_RESET << " to go back to menu: ";
-    char c;
-    while (std::cin >> c) {
-        if (tolower(c) == 'b') break;
+    if (can_go_back) {
+        std::cout << "\nPress " << COLOR_YELLOW << "'b'" << COLOR_RESET << " to go back to menu: ";
+        char c;
+        while (std::cin >> c) {
+            if (tolower(c) == 'b') break;
+        }
+    } else {
+        std::cout << "\nPress " << COLOR_YELLOW << "'q'" << COLOR_RESET << " to exit: ";
+        char c;
+        while (std::cin >> c) {
+            if (tolower(c) == 'q') break;
+        }
     }
+
+
 }
 
 void interface::print_menu_options() {
@@ -80,7 +90,7 @@ bool interface::show_menu() {
         if (choice == 's') return true;
         if (choice == 'e') return false;
         if (choice == 'r') {
-            print_rules();
+            print_rules(true);
         }
     }
 }

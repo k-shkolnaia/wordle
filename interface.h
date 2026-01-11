@@ -9,7 +9,7 @@ class interface {
     public:
     bool show_menu();
     void print_header();
-    void print_rules();
+    void print_rules(bool);
     void print_menu_options();
     char get_menu_input();
     void clear_all();
